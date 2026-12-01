@@ -2,7 +2,6 @@
    Palette: Yale Blue and white, like blue-and-white porcelain, with one small sunny accent. */
 :root {
   --bg: #fbfcfe;
-  --bg-alt: #eaf2fc;
   --surface: #ffffff;
   --wash: #e3eefc;
   --ink: #14243a;
@@ -29,7 +28,6 @@
 /* Dark is opt-in only, through the toggle */
 :root[data-theme="dark"] {
   --bg: #0c1a2c;
-  --bg-alt: #102236;
   --surface: #142940;
   --wash: #12304f;
   --ink: #e8eef6;
@@ -361,11 +359,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* ---------- Sections ---------- */
 .section {
-  --band: var(--bg);
   padding-block: clamp(36px, 4.5vw, 52px);
-  background: var(--band);
+  background: var(--bg);
 }
-.section.alt { --band: var(--bg-alt); }
+.section + .section { border-top: 1px solid var(--line); }
 
 .section-head {
   display: grid;
@@ -476,7 +473,6 @@ a, button { -webkit-tap-highlight-color: transparent; }
   font: var(--fs-label)/1.3 var(--mono);
   color: var(--brand);
 }
-.section.alt .tags li { background: var(--surface); }
 :root[data-theme="dark"] .tags li { color: var(--ink-2); }
 
 /* ---------- Cards (projects, education) ---------- */
@@ -507,7 +503,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   right: -1px;
   width: 20px;
   height: 20px;
-  background: linear-gradient(225deg, var(--band) 50%, var(--accent) 50%);
+  background: linear-gradient(225deg, var(--bg) 50%, var(--accent) 50%);
   transition: width .25s, height .25s;
 }
 .card:hover::after { width: 30px; height: 30px; }
