@@ -4,4 +4,7 @@
 // then paste the Project URL and the publishable (anon) key from Project Settings → API.
 // Both are safe to publish: the database only accepts anonymous "part read" events and only
 // returns aggregate counts.
-window.SITE_TRENDS = { url: '', key: '' };
+window.SITE_TRENDS = {
+  url: 'https://fufncxjswahdyiajmano.supabase.co',
+  key: 'sb_publishable_9uWZZKrMxaQ0tN4nzKyCdA_70b2hiyG',
+};

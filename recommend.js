@@ -56,6 +56,7 @@
   const KAPPA = 2;             // pseudo-counts contributed by one fully read part
   const EM_STEPS = 30;
   const MMR_LAMBDA = .7;       // relevance vs. variety among the three suggestions
+  const MIN_VISITORS = 5;      // ignore site-wide stats until they reflect more than a handful of people
 
   const trends = window.SITE_TRENDS || {};
   const trendsOn = Boolean(trends.url && trends.key);
@@ -171,7 +172,7 @@
     const skimmed = ids.filter(id => parts[id]?.skips >= .5 && engagement(id) < NOTICED);
     const onScreen = new Set([...visible].map(el => el.dataset.rec)); // already in front of the reader
 
-    const candidates = ids.filter(id => engagement(id) < READ && !onScreen.has(id)).map(id => {
+    const candidates = ids.filter(id => engagement(id) < NOTICED && !onScreen.has(id)).map(id => {
       const lift = theta.reduce((s, t, c) => s + t * phi[c][id], 0) / baseline[id];
       const related = lastRead ? sim(id, lastRead) * Math.min(1, engagement(lastRead) / READ) : 0;
       let cf = 0, because = '';
@@ -181,12 +182,13 @@
       }
       const trend = maxHeat ? (heat[id] || 0) / maxHeat : 0;
       const skim = skimmed.reduce((m, k) => Math.max(m, sim(id, k) * Math.min(1, parts[k].skips / 2)), 0);
-      return { id, lift, related, cf, because, trend, skim };
+      const passed = Math.min(1, parts[id]?.skips || 0); // seen and scrolled past: a last resort, not a suggestion
+      return { id, lift, related, cf, because, trend, skim, passed };
     });
     const maxLift = Math.max(1e-9, ...candidates.map(c => c.lift));
     for (const c of candidates) {
       c.rel = c.lift / maxLift;
-      c.score = c.rel + .35 * c.related + .8 * c.cf + .25 * c.trend - .35 * c.skim
+      c.score = c.rel + .35 * c.related + .8 * c.cf + .25 * c.trend - .35 * c.skim - c.passed
         + (early && FEATURED.includes(c.id) ? .15 : 0);
     }
 
@@ -239,7 +241,7 @@
   if (trendsOn) {
     fetch(`${trends.url}/rest/v1/rpc/rec_stats`, { method: 'POST', headers: headers(), body: '{"days":30}' })
       .then(r => (r.ok ? r.json() : null))
-      .then(s => { stats = s; update(true); })
+      .then(s => { stats = s?.visitors >= MIN_VISITORS ? s : null; update(true); })
       .catch(() => {});
   }
 
@@ -349,7 +351,7 @@
         li.append(go);
         return li;
       }));
-      if (!recs.length) list.innerHTML = '<li class="recs-empty">You have read every part of this page.</li>';
+      if (!recs.length) list.innerHTML = '<li class="recs-empty">You have seen every part of this page.</li>';
     }
     const hot = (stats?.trending || []).filter(t => ITEMS[t.item]).slice(0, 3);
     trendLine.hidden = !hot.length;
