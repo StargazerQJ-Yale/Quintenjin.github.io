@@ -928,6 +928,7 @@ input[type="range"] { width: 100%; height: 24px; margin: 0; accent-color: var(--
 .recs-bar { height: 6px; overflow: hidden; border-radius: 3px; background: var(--wash); }
 .recs-bar span { display: block; height: 100%; background: var(--accent); transition: width .4s; }
 .recs-pct { text-align: right; font: var(--fs-label) var(--mono); font-variant-numeric: tabular-nums; }
+.recs-basis { color: var(--ink-3); font-size: .78rem; }
 .recs-trend { color: var(--ink-2); font-size: .8rem; }
 
 .recs-how summary {
