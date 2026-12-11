@@ -21,7 +21,7 @@
   // Each part: its title in suggestions, its affinity (0–3) to each audience above, and for demos,
   // how much engagement to expect and how much it says about intent
   const ITEMS = {
-    'paper':            ['Spline actions paper (CVPR 2027 submission)', [3, 1, 1, 0, 0]],
+    'paper':            ['Spline actions paper (RSS 2027 submission)', [3, 1, 1, 0, 0]],
     'zoox':             ['Zoox · machine learning engineering', [1, 3, 0, 0, 0]],
     'apollo':           ['APOLLO Lab · VLA research', [3, 2, 1, 0, 0]],
     'gan':              ['Generative video with Prof. Chuang Gan', [3, 1, 0, 1, 0]],
