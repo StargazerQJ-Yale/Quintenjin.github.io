@@ -23,6 +23,8 @@
   <script src="papercut.js" defer></script>
   <script src="bspline.js" defer></script>
   <script src="geometry.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="recommend.js" defer></script>
 </head>
 <body>
   <canvas class="geometry" aria-hidden="true"></canvas>
@@ -115,7 +117,7 @@
         </div>
         <p class="list-label reveal">Publications</p>
         <ol class="xp reveal">
-          <li>
+          <li data-rec="paper">
             <p class="when">Under review</p>
             <div>
               <h3>Learning Event-Aligned Spline Actions for Language-Guided Robot Manipulation</h3>
@@ -129,14 +131,14 @@
 
         <p class="list-label reveal">Experience</p>
         <ol class="xp">
-          <li class="reveal">
+          <li class="reveal" data-rec="zoox">
             <p class="when">Dec 2026 — Present</p>
             <div>
               <h3>Zoox</h3>
               <p class="role">Machine Learning Engineer (Student Contractor) <span class="where">Boston, MA</span></p>
             </div>
           </li>
-          <li class="reveal">
+          <li class="reveal" data-rec="apollo">
             <p class="when">Mar 2026 — Present</p>
             <div>
               <h3>APOLLO Lab</h3>
@@ -150,7 +152,7 @@
               <ul class="tags"><li>SmolVLA</li><li>LIBERO</li><li>CALVIN</li><li>RoboCasa365</li><li>PyTorch</li><li>SLURM</li></ul>
             </div>
           </li>
-          <li class="reveal">
+          <li class="reveal" data-rec="gan">
             <p class="when">Jun 2026 — Present</p>
             <div>
               <h3>Research with Prof. Chuang Gan</h3>
@@ -161,7 +163,7 @@
               <ul class="tags"><li>Generative video</li><li>Voice cloning</li><li>Benchmarking</li></ul>
             </div>
           </li>
-          <li class="reveal">
+          <li class="reveal" data-rec="sail">
             <p class="when">Jun — Aug 2024</p>
             <div>
               <h3>Boston University SAIL Program</h3>
@@ -173,7 +175,7 @@
               <ul class="tags"><li>RAG</li><li>Chroma</li><li>Llama 3.1</li><li>FastAPI</li><li>PostgreSQL</li><li>React</li></ul>
             </div>
           </li>
-          <li class="reveal">
+          <li class="reveal" data-rec="massrobotics">
             <p class="when">2022 — 2025</p>
             <div>
               <h3>MassRobotics × Mitsubishi Electric</h3>
@@ -185,7 +187,7 @@
               <ul class="tags"><li>Industrial robotics</li><li>Automation</li></ul>
             </div>
           </li>
-          <li class="reveal">
+          <li class="reveal" data-rec="panorama">
             <p class="when">Summer 2022</p>
             <div>
               <h3>Panorama Holdings LLC</h3>
@@ -207,7 +209,7 @@
           <h2>Selected Projects</h2>
         </div>
         <div class="projects">
-          <article class="card reveal">
+          <article class="card reveal" data-rec="treasury">
             <p class="kicker">Yale Political Union</p>
             <h3>Treasury Portal</h3>
             <ul class="bullets">
@@ -218,7 +220,7 @@
             <ul class="tags"><li>Next.js 15</li><li>React 19</li><li>TypeScript</li><li>Supabase</li><li>PostgreSQL</li><li>Prisma</li></ul>
             <p class="card-links"><a href="https://github.com/StargazerQJ-Yale/YPUT">Source <span aria-hidden="true">↗</span></a></p>
           </article>
-          <article class="card reveal">
+          <article class="card reveal" data-rec="toolkit">
             <p class="kicker">APOLLO Lab · Research tooling</p>
             <h3>VLA B-Spline Analysis Toolkit</h3>
             <ul class="bullets">
@@ -228,7 +230,7 @@
             <ul class="tags"><li>Python</li><li>B-splines</li><li>Datasets</li><li>SLURM / HPC</li></ul>
             <p class="card-links"><a href="https://github.com/StargazerQJ-Yale/VLABspineproject">Source <span aria-hidden="true">↗</span></a><a href="#workshop">Interactive demo <span aria-hidden="true">↓</span></a></p>
           </article>
-          <article class="card reveal">
+          <article class="card reveal" data-rec="dubbing">
             <p class="kicker">Generative video research</p>
             <h3>Voice-Cloning and Lip-Sync Dubbing Pipeline</h3>
             <ul class="bullets">
@@ -238,7 +240,7 @@
             <p class="metric"><strong>−36%</strong><span>peak jitter</span></p>
             <ul class="tags"><li>Voice cloning</li><li>Lip-sync</li><li>Generative video</li><li>Benchmarking</li></ul>
           </article>
-          <article class="card reveal">
+          <article class="card reveal" data-rec="poseidon">
             <p class="kicker">BU SAIL · Summer 2024</p>
             <h3>Poseidon Bot</h3>
             <ul class="bullets">
@@ -259,7 +261,7 @@
           <h2>Interactive Demonstrations</h2>
         </div>
 
-        <article class="lab reveal" aria-labelledby="studio-title">
+        <article class="lab reveal" aria-labelledby="studio-title" data-rec="demo-fold">
           <div class="lab-stage">
             <div class="studio-stage">
               <canvas id="paper" role="img" aria-label="A circle of blue paper. Drag across it to cut; every cut repeats across each fold."></canvas>
@@ -288,7 +290,7 @@
           </div>
         </article>
 
-        <article class="lab lab--flip reveal" aria-labelledby="spline-title">
+        <article class="lab lab--flip reveal" aria-labelledby="spline-title" data-rec="demo-spline">
           <div class="lab-stage spline-stage">
             <svg id="spline" viewBox="0 0 600 340" role="group" aria-label="B-spline editor. Control points can be focused with Tab, moved with arrow keys, and removed with Delete.">
               <polyline class="spline-polygon"/>
@@ -332,7 +334,7 @@
           <h2>Education</h2>
         </div>
         <div class="edu">
-          <article class="edu-card edu-yale reveal">
+          <article class="edu-card edu-yale reveal" data-rec="courses">
             <p class="when">2025 — 2029</p>
             <h3>Yale University</h3>
             <p class="degree">B.S. Computer Science &amp; Mathematics · GPA 3.77</p>
@@ -350,7 +352,7 @@
               <div>
                 <p class="term-label">2025–26</p>
                 <ul class="courses">
-                  <li>
+                  <li data-rec="directed-studies">
                     <a href="https://directedstudies.yale.edu/">Directed Studies</a><span class="code">DRST 0001–0006</span>
                     <p class="course-note"><a href="https://catalog.yale.edu/archive/2025-2026/ycps/courses/drst/#:~:text=Directed%20Studies%3A%20Literature">Literature</a>&nbsp;· <a href="https://catalog.yale.edu/archive/2025-2026/ycps/courses/drst/#:~:text=Directed%20Studies%3A%20Philosophy">Philosophy</a>&nbsp;· <a href="https://catalog.yale.edu/archive/2025-2026/ycps/courses/drst/#:~:text=Directed%20Studies%3A%20Historical%20and%20Political%20Thought">Historical &amp; Political Thought</a>. Selective first-year program (~120 students); <a href="https://catalog.yale.edu/ycps/subjects-of-instruction/directed-studies/">“one of the most challenging intellectual experiences available at Yale College.”</a></p>
                   </li>
@@ -362,7 +364,7 @@
               </div>
             </div>
           </article>
-          <article class="edu-card edu-mitx reveal">
+          <article class="edu-card edu-mitx reveal" data-rec="mitx">
             <p class="when">2022 — 2025</p>
             <h3>MITx · MIT</h3>
             <p class="degree">MicroMasters Credential in Data, Economics, and Design of Policy</p>
@@ -392,7 +394,7 @@
         <div class="section-head reveal">
           <h2>Honors and Awards</h2>
         </div>
-        <div class="stats">
+        <div class="stats" data-rec="competitions">
           <article class="stat reveal">
             <p class="num">150<small>/150</small></p>
             <h3>AMC 12 · 2024</h3>
@@ -424,7 +426,7 @@
             <p>Grade 9 · USAJMO qualifier · AMC 10: 138.</p>
           </article>
         </div>
-        <ul class="ledger reveal">
+        <ul class="ledger reveal" data-rec="awards">
           <li><span class="yr">2024</span><span>Scholastic Art &amp; Writing Awards: <strong>Gold Key</strong></span></li>
           <li><span class="yr">2021–2023</span><span>National Latin Exam: <strong>Silver Medal, Maxima Cum Laude</strong> (three years)</span></li>
           <li><span class="yr">2021, 2024</span><span>President’s Volunteer Service Award: <strong>Gold</strong></span></li>
@@ -442,7 +444,7 @@
           <h2>Art, Music, and Service</h2>
         </div>
         <div class="beyond-grid">
-          <article class="reveal">
+          <article class="reveal" data-rec="paper-cutting">
             <h3>Chinese Paper Cutting <span lang="zh-Hans">剪纸</span></h3>
             <ol class="timeline">
               <li><span class="yr">2024</span><strong>Scholastic Art Awards, Gold Key</strong><p>Paper capelet with <i>rúyì</i>, peony, and phoenix motifs; 30+ days of work.</p></li>
@@ -453,7 +455,7 @@
               <li><span class="yr">2018</span><strong>Fessenden School Solo Exhibition</strong><p>One work on permanent display.</p></li>
             </ol>
           </article>
-          <article class="reveal">
+          <article class="reveal" data-rec="music">
               <h3>Music and Performance</h3>
               <ol class="timeline">
                 <li><span class="yr">Present</span><strong><a href="https://www.magevet.org/magevet-members">Magevet</a>, Tenor</strong><p>Yale a cappella group.</p></li>
@@ -461,7 +463,7 @@
                 <li><span class="yr">2023–24</span><strong>Belgrade, Serbia</strong><p>Featured performer at an inaugural festival; 30 media outlets.</p></li>
               </ol>
             </article>
-            <article class="reveal">
+            <article class="reveal" data-rec="service">
               <h3>Leadership and Service</h3>
               <ol class="timeline">
                 <li><span class="yr">Present</span><strong><a href="https://www.yaleunion.com/spring-2026-board">Yale Political Union</a>, Junior Treasurer</strong><p>Elected; Party of the Right. $37K annual budget, fundraising, reimbursements; built the Treasury Portal.</p></li>
@@ -492,5 +494,31 @@
       <p>Last updated December 2026</p>
     </div>
   </footer>
+
+  <!-- "For you" recommendations (recommend.js) -->
+  <button class="recs-toggle" id="recs-toggle" type="button" aria-expanded="false" aria-controls="recs-panel" hidden>For you</button>
+  <aside class="recs" id="recs-panel" aria-label="Suggested for you" hidden>
+    <div class="recs-head">
+      <p class="label">Suggested for you</p>
+      <button class="recs-close" id="recs-close" type="button" aria-label="Close suggestions">×</button>
+    </div>
+    <ol class="recs-list" id="recs-list"></ol>
+    <p class="label">Predicted interest</p>
+    <ul class="recs-intents" id="recs-intents"></ul>
+    <p class="recs-trend" id="recs-trend" hidden></p>
+    <details class="recs-how">
+      <summary>How this works</summary>
+      <ul class="bullets">
+        <li>Reading time and clicks on each part of this page are counted in your browser.</li>
+        <li>Naive Bayes: P(interest | reading) ∝ P(interest) · ∏ P(part | interest)<sup>τt</sup>.</li>
+        <li>Unread parts are ranked by expected interest, blended with “readers of X also read Y” (cosine similarity across visitors) and recent trends.</li>
+        <li>No personal data is collected.</li>
+      </ul>
+    </details>
+    <div class="recs-foot">
+      <label class="check" id="recs-share-row" hidden><input type="checkbox" id="recs-share"> Share anonymous reading counts</label>
+      <button class="link-btn" id="recs-reset" type="button">Clear my reading history</button>
+    </div>
+  </aside>
 </body>
 </html>
